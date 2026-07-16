@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragraph</title>
+
+    <style>
+
+        body{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 200px;
+        }
+
+
+        #btn{
+            background-color: rgb(213, 213, 233);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        .head{
+            color: blueviolet;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .Dynamic{
+            display: flexbox;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body><div class="Dynamic">
+    <h1 class="head">Dynamic Content</h1>
+    <div id="box">
+    </div>
+    <button id="btn">submit</button>
+</div>
+</body>
+<script>
+
+    let btn = document.getElementById('btn')
+    btn.addEventListener('click', () => {
+        let p = document.createElement('p');
+        p.textContent = "Hello this is a paragraph";
+        document.getElementById('box').appendChild(p);
+    })
+</script>
+
+</html>

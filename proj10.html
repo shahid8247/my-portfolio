@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo List</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:350px;
+    background:#fff;
+    padding:20px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:65%;
+    padding:8px;
+}
+
+button{
+    padding:8px 12px;
+    border:none;
+    cursor:pointer;
+    color:white;
+}
+
+#saveBtn{
+    background:blue;
+}
+
+.edit{
+    background:orange;
+}
+
+.delete{
+    background:red;
+}
+
+li{
+    list-style:none;
+    margin-top:10px;
+    padding:8px;
+    border:1px solid #ddd;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.actions button{
+    margin-left:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Todo List</h2>
+
+    <input type="text" id="task" placeholder="Enter Task">
+    <button id="saveBtn" onclick="saveTask()">Save</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+let editItem = null;
+
+function saveTask() {
+    let input = document.getElementById("task");
+    let text = input.value.trim();
+
+    if (text == "") return;
+
+    if (editItem) {
+        editItem.querySelector("span").textContent = text;
+        editItem = null;
+        saveBtn.textContent = "Save";
+    } else {
+        list.innerHTML += `
+        <li>
+            <span>${text}</span>
+            <div class="actions">
+                <button class="edit" onclick="editTask(this)">Edit</button>
+                <button class="delete" onclick="deleteTask(this)">Delete</button>
+            </div>
+        </li>`;
+    }
+
+    input.value = "";
+}
+
+function editTask(btn) {
+    editItem = btn.parentElement.parentElement;
+    task.value = editItem.querySelector("span").textContent;
+    saveBtn.textContent = "Update";
+}
+
+function deleteTask(btn) {
+    btn.parentElement.parentElement.remove();
+    task.value = "";
+    editItem = null;
+    saveBtn.textContent = "Save";
+}
+</script>
+
+</body>
+</html>

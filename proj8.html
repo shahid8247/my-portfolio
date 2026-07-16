@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Signals</title>
+</head>
+<style>
+    body{
+        background-color: #333;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        height: 100vh;
+    }
+    .signal{
+        background-color:black;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 100px;
+    }
+    .light{
+        height: 80px;
+        width: 80px;
+        background-color: gray;
+        border-radius: 50%;
+        margin: 10px;
+    }
+</style>
+<body>
+    <div class="signal">
+    <div class="light" id="r1"></div>
+    <div class="light" id="y1"></div>
+    <div class="light" id="g1"></div>
+</div>
+
+<div class="signal">
+    <div class="light" id="r2"></div>
+    <div class="light" id="y2"></div>
+    <div class="light" id="g2"></div>
+</div>
+
+<div class="signal">
+    <div class="light" id="r3"></div>
+    <div class="light" id="y3"></div>
+    <div class="light" id="g3"></div>
+</div>
+</body>
+<script src="proj8.js"></script>
+</html>

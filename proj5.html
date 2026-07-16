@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Slider</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#fefefe;
+    font-family:Arial;
+}
+
+.slider{
+    text-align:center;
+}
+
+img{
+    width:600px;
+    height:350px;
+    display:none;
+    border-radius:10px;
+}
+
+.active{
+    display:block;
+}
+
+.buttons{
+    margin-top:15px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background-color: rgb(54, 53, 53);
+    color: white;
+}
+
+button:hover{
+    opacity:0.8;
+}
+</style>
+
+</head>
+<body>
+
+<div class="slider">
+
+    <img src="m1.jpeg" class="active">
+    <img src="m2.jpeg">
+    <img src="m3.jpeg">
+
+    <div class="buttons">
+        <button onclick="prev()">⬅ Prev</button>
+        <button onclick="play()">▶ Play</button>
+        <button onclick="pause()">⏸ Pause</button>
+        <button onclick="next()">Next ➡</button>
+    </div>
+
+</div>
+
+<script src="proj5.js"></script>
+
+</body>
+</html>

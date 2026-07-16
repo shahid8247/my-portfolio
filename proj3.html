@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+    <style>
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:rgb(211, 211, 211);
+            font-family:Arial;
+        }
+        #clock{
+            color:#131414;
+            font-size:60px;
+            background:#3819ff;
+            padding:20px 40px;
+            border-radius:10px;
+            box-shadow:0 0 20px #333131;
+        }
+    </style>
+</head>
+<body>
+
+<h1 id="clock"></h1>
+<h1 id="date"></h1>
+
+
+<script>
+    function clock() {
+
+    let d = new Date();
+
+    let date = d.getDate();
+    let month = d.getMonth() + 1;
+    let year = d.getFullYear();
+
+    let h = String(d.getHours()).padStart(2,"0");
+    let m = String(d.getMinutes()).padStart(2,"0");
+    let s = String(d.getSeconds()).padStart(2,"0");
+
+    document.getElementById("clock").innerHTML =
+    `${date}/${month}/${year}  ${h}:${m}:${s}`;
+}
+
+clock();
+
+setInterval(clock,1000);
+
+</script>
+
+</body>
+</html>
