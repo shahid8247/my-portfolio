@@ -1,18 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<style>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.3s;
+}
+
+div{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+}
+</style>
 </head>
-<body style="margin-top: 300px; margin-left: 40px;">
-    <input type="color" name="color" id="">
-    
-</body>
+
+<body>
+
+<div>
+    <h2>Choose Color</h2>
+    <input type="color" id="color">
+</div>
+
 <script>
-    const input = document.querySelector("input")
-    input.oninput = ()=>{
-    document.body.style.backgroundColor = input.value;
+let color = document.getElementById("color");
+
+color.oninput = () => {
+    document.body.style.backgroundColor = color.value;
 }
 </script>
+</body>
 </html>

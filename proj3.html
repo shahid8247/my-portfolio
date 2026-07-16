@@ -2,33 +2,49 @@
 <html>
 <head>
     <title>Digital Clock</title>
+
     <style>
         body{
             display:flex;
             justify-content:center;
             align-items:center;
             height:100vh;
-            background:rgb(211, 211, 211);
+            background:white;
             font-family:Arial;
         }
+
+        .box{
+            text-align:center;
+        }
+
+        h1{
+            margin-bottom:20px;
+        }
+
         #clock{
             color:#131414;
-            font-size:60px;
+            font-size:40px;
             background:#3819ff;
             padding:20px 40px;
             border-radius:10px;
-            box-shadow:0 0 20px #333131;
+            box-shadow:0 0 20px #d6d6d6;
         }
     </style>
 </head>
+
 <body>
 
-<h1 id="clock"></h1>
-<h1 id="date"></h1>
+<div class="box">
+
+    <h1>Digital Clock</h1>
+
+    <h2 id="clock"></h2>
+
+</div>
 
 
 <script>
-    function clock() {
+function clock(){
 
     let d = new Date();
 
@@ -41,7 +57,7 @@
     let s = String(d.getSeconds()).padStart(2,"0");
 
     document.getElementById("clock").innerHTML =
-    `${date}/${month}/${year}  ${h}:${m}:${s}`;
+    `${date}/${month}/${year} ${h}:${m}:${s}`;
 }
 
 clock();

@@ -1,30 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registraion Form</title>
+    <title>Registration Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #e8f0fe;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 350px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        #captcha {
+            display: inline-block;
+            background: #222;
+            color: white;
+            padding: 10px 20px;
+            letter-spacing: 5px;
+            font-size: 20px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        button:hover:not(:disabled) {
+            background: #0056b3;
+        }
+    </style>
 </head>
 <body>
-    <h2>Registraion Form</h2>
-    <form onsubmit="return validateForm()">
-        <label>Name :</label><br>
-        <input type="text" id="name"><br>
-        <label>Email :</label><br>
-        <input type="email" id="email"><br>
-        <label>Password :</label><br>
-        <input type="password" id="password" placeholder="Enter Password"><br>
-        <label>Confirm Password :</label><br>
-        <input type="password" id="Confirm" placeholder="Confirm Password"><br>
-        <label>Captcha</label><br>
-        <span id="captcha"></span><br><br>
+    <div class="container">
+        <h2>Registration Form</h2>
+        <form>
+            <input type="text" id="name" placeholder="Enter Name">
+            <input type="email" id="email" placeholder="Enter Email">
+            <input type="text" id="phone" placeholder="Enter Phone Number">
+            <input type="password" id="password" placeholder="Enter Password">
+            <input type="password" id="confirm" placeholder="Confirm Password">
+            <span id="captcha"></span>
+            <input type="text" id="userCaptcha" placeholder="Enter Captcha">
+            <button id="btn" disabled>
+                Register
+            </button>
 
-        <input type="text" id="userCaptcha" placeholder="Enter Captcha"><br><br>
+        </form>
 
-        <button type="submit">Register</button>
-    </form>
-    
+    </div>
+
+
+    <script>
+        let captcha = Math.random()
+            .toString(36)
+            .substring(2, 7);
+        document.getElementById("captcha").innerText = captcha;
+        let inputs = document.querySelectorAll("input");
+        let btn = document.getElementById("btn");
+        inputs.forEach(input => {
+            input.addEventListener("input", check);
+        });
+
+        function check() {
+
+            let filled = [...inputs].every(input => input.value);
+
+            let captchaCheck =
+                document.getElementById("captcha").innerText ==
+                document.getElementById("userCaptcha").value;
+            let password =
+                document.getElementById("password").value;
+            let confirm =
+                document.getElementById("confirm").value;
+
+            if (confirm.length > 0 && password != confirm) {
+
+                document.getElementById("confirm").style.border =
+                    "2px solid red";
+
+            }
+            else {
+
+                document.getElementById("confirm").style.border =
+                    "1px solid #ccc";
+
+            }
+
+            btn.disabled = !(filled && captchaCheck && password == confirm);
+
+        }
+        document.querySelector("form").onsubmit = function (e) {
+
+            let password = document.getElementById("password").value;
+
+            let confirm = document.getElementById("confirm").value;
+
+            if (password != confirm) {
+
+                alert("❌ Wrong Password! Passwords do not match");
+
+                e.preventDefault();
+
+            }
+
+            else {
+
+                alert("✅ Registration Successful");
+
+            }
+        };
+    </script>
 </body>
 
-<script src="proj9.js"></script>
 </html>
